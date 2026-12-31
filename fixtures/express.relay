@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "origin": "http://127.0.0.1:4174",
+  "initial_page": "/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "engine": "webkit",
+  "events": [
+    {
+      "at_ms": 1499,
+      "event": {
+        "kind": "click",
+        "target": {
+          "tag": "button",
+          "by": "id",
+          "value": "express"
+        }
+      }
+    },
+    {
+      "at_ms": 2024,
+      "event": {
+        "kind": "click",
+        "target": {
+          "tag": "button",
+          "by": "id",
+          "value": "calculate"
+        }
+      }
+    },
+    {
+      "at_ms": 2030,
+      "event": {
+        "kind": "failure",
+        "source": "fetch",
+        "status": 503,
+        "path": "/api/rates/express",
+        "link": {
+          "click": 2,
+          "evidence": "dispatch"
+        }
+      }
+    }
+  ]
+}

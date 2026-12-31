@@ -1,0 +1,9 @@
+/target/
+/dist/
+.DS_Store
+*.relay
+!fixtures/*.relay
+.env
+.env.*
+*.log
+__pycache__/

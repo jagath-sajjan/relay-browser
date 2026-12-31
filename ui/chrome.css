@@ -1,0 +1,216 @@
+:root {
+  --background: #0D0D0D;
+  --surface: #151515;
+  --border: #303030;
+  --foreground: #E8E6E3;
+  --secondary: #8A8888;
+  --muted: #626262;
+  --accent: #E32640;
+  --failure: #FF303C;
+  --top: 52px;
+  --bottom: 38px;
+  --gap: 8px;
+  color-scheme: dark;
+}
+
+@font-face {
+  font-family: Plex;
+  font-weight: 400;
+  src: url(data:font/woff2;base64,{{regular}}) format('woff2');
+}
+@font-face {
+  font-family: Plex;
+  font-weight: 600;
+  src: url(data:font/woff2;base64,{{strong}}) format('woff2');
+}
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  background: var(--background) var(--grain);
+  color: var(--foreground);
+  font: 13px/1.45 Plex, monospace;
+  display: grid;
+  grid-template-rows: var(--top) minmax(0, 1fr) var(--bottom);
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+::selection { background: var(--foreground); color: var(--background) }
+input, button, kbd { color: inherit; font: inherit }
+input, button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  margin: 0;
+  padding: 0;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  min-width: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+button:disabled { color: var(--muted); cursor: default }
+button:enabled:hover { background-color: var(--border); color: var(--foreground) }
+button:enabled:active { background-color: var(--foreground); color: var(--background) }
+button:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--foreground); outline-offset: -2px }
+button[aria-expanded="true"] { box-shadow: inset 0 -2px var(--accent) }
+input { min-width: 0; width: 100%; outline: 0; caret-color: white; user-select: text; -webkit-user-select: text }
+input::placeholder { color: var(--secondary); opacity: 1 }
+svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.55 }
+.icons { position: absolute; width: 0; height: 0 }
+.reverse { transform: rotate(180deg) }
+header, footer, nav, form, #dimensions, #empty, .tab { display: flex; align-items: center }
+header, footer { background: var(--surface) var(--grain); gap: var(--gap); padding: 0 12px }
+header { border-bottom: 1px solid var(--border) }
+[data-os="macos"] header { padding-left: 88px }
+#brand { display: flex; align-items: center; padding-right: 11px; height: 25px; border-right: 1px solid var(--border) }
+#brand svg { height: 24px; width: 79px; fill: var(--accent); stroke: none }
+.wear { fill: var(--surface) }
+#url-form {
+  border: 1px solid var(--border);
+  background: var(--background);
+  flex: 1;
+  min-width: 0;
+  gap: 9px;
+  padding-left: 10px;
+  height: 32px;
+}
+#url-form > svg, #dimensions svg { color: var(--secondary); width: 16px }
+#url-form:focus-within { border-color: var(--secondary); border-bottom-color: var(--accent) }
+#go:not(:focus-visible) { color: var(--secondary) }
+#dimensions { font-size: 12px; padding: 0 7px; gap: 7px; white-space: nowrap }
+#palette { border: 1px solid var(--border) }
+main { display: flex; min-width: 0 }
+#workspace { flex: 1; display: grid; place-items: center; min-width: 0; padding: 6px; overflow: hidden }
+#frame { position: relative; width: 100%; height: 100%; border: 1px solid var(--border) }
+#empty { position: absolute; inset: 0 }
+#empty { flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px }
+#empty button { border: 1px solid var(--border); padding: 0 12px; min-height: 36px }
+#empty svg { color: var(--secondary) }
+kbd { font-size: 11px; letter-spacing: .4px; color: var(--secondary); white-space: nowrap }
+#empty kbd { margin-left: 7px }
+aside {
+  width: clamp(286px, 26vw, 354px);
+  background: var(--surface) var(--grain);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tab { justify-content: space-between; height: 38px; padding: 0 5px 0 14px; border-bottom: 1px solid var(--border); flex-shrink: 0 }
+h2 { font-size: 12px; line-height: 36px; text-transform: uppercase; letter-spacing: 1.2px; margin: 0; font-weight: 600; border-bottom: 2px solid var(--accent) }
+aside section { overflow: auto; min-height: 0 }
+.hint { font-size: 12px; color: var(--secondary); margin: 12px 14px }
+#matches button { width: 100%; align-items: baseline; justify-content: flex-start; padding: 9px 14px; border-bottom: 1px solid var(--border) }
+#matches button[aria-selected="true"] { box-shadow: inset 2px 0 var(--accent); background-color: var(--border) }
+#matches span { min-width: 80px; text-align: left; font-weight: 600 }
+#matches small { font-size: 12px; color: var(--secondary); white-space: normal; text-align: left }
+#matches button[aria-selected="true"] small { color: var(--foreground) }
+footer { border-top: 1px solid var(--border); padding-left: 14px; font-size: 12px }
+#terminal { width: clamp(170px, 26vw, 350px); gap: 6px; padding-right: 12px; border-right: 1px solid var(--border) }
+#terminal label { color: var(--foreground); font-size: 16px; font-weight: 600 }
+#terminal input { font-size: 13px; height: 28px; border-bottom: 1px solid transparent }
+#terminal:focus-within input { border-color: var(--accent) }
+#status { min-width: 0; flex: 1; margin: 0 6px; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#status.error { color: var(--failure) }
+@media (max-width: 940px) {
+  :root { --gap: 4px }
+  header, footer { padding-inline: 6px }
+  #brand { padding-right: 6px }
+  #brand svg { width: 65px }
+  #dimensions svg:first-child, #url-form > svg { display: none }
+  #dimensions { padding-inline: 4px }
+  #terminal { width: 170px }
+}
+
+#dimensions .chevron { width: 12px }
+#frame { position: fixed }
+#presets button { width: 100%; padding: 10px 14px; font-size: 12px; justify-content: space-between; border-bottom: 1px solid var(--border) }
+#presets span { color: var(--secondary) }
+#presets button[aria-pressed="true"] { box-shadow: inset 2px 0 var(--accent) }
+#presets button[aria-pressed="true"] span { color: var(--foreground) }
+#custom { gap: 8px; padding: 16px 14px 0; align-items: end; color: var(--secondary); font-size: 12px }
+#custom input, #custom button { font-size: 13px; background: var(--background); padding: 0 8px; border: 1px solid var(--border); height: 32px; margin-top: 4px; color: var(--foreground) }
+#custom input:focus { border-color: var(--foreground) }
+#custom span { line-height: 32px }
+#custom button:hover { background: var(--border) }
+#dimensions.mismatch { color: var(--failure) }
+#dimensions:disabled { color: var(--secondary) }
+#dimensions:disabled .chevron { visibility: hidden }
+#record, #event-toggle { font-size: 12px; padding: 0 9px }
+#record { border: 1px solid var(--border); min-width: 88px; text-transform: uppercase; font-weight: 600; letter-spacing: .5px }
+.dot { width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 50% }
+#record:enabled .dot { color: var(--accent) }
+#record.active { border-color: var(--accent); color: var(--foreground) }
+#record.active .dot { background-color: var(--accent); border-radius: 0 }
+#event-toggle { height: 100%; border-left: 1px solid var(--border); padding-left: 14px }
+#count { color: var(--secondary) }
+#events { flex: 1 }
+ol { list-style: none; margin: 0; padding: 0; font-size: 12px; user-select: text; -webkit-user-select: text }
+li { display: grid; grid-template-columns: 34px 1fr auto; gap: 3px; padding: 11px 13px; border-bottom: 1px solid var(--border) }
+li > div, li small { grid-column: 2 / -1; overflow-wrap: anywhere }
+li small, li time, .index { color: var(--secondary); font-size: 11px }
+.index { font-size: 12px }
+li time { text-align: right }
+li strong { text-transform: uppercase; letter-spacing: .6px }
+.failure strong { color: var(--failure) }
+.failure { box-shadow: inset 2px 0 var(--failure) }
+#session-tools, #play-tools, .dialog-actions { display: flex; gap: 7px; padding: 10px 13px; border-top: 1px solid var(--border) }
+#session-tools button, #play-tools button, dialog button { border: 1px solid var(--border); font-size: 12px; padding: 0 11px }
+#session-tools button, #play-tools button { flex: 1 }
+#play-state { font-size: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-weight: 600 }
+#play-state.failed, #timeline .failed time, #review-error { color: var(--failure) }
+#timeline [aria-current="step"] { background: var(--border); box-shadow: inset 2px 0 var(--accent) }
+#timeline [aria-current="step"] time { color: var(--foreground); font-weight: 600 }
+#play-tools button { padding: 0 7px }
+#step:enabled, #replay:enabled { border-color: var(--secondary) }
+dialog {
+  background: var(--surface) var(--grain);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  padding: 0;
+  width: min(570px, 94vw);
+  max-height: calc(100vh - 44px);
+  font: inherit;
+}
+dialog[open] { display: flex; flex-direction: column }
+dialog::backdrop { background: var(--background); opacity: .94 }
+[data-os="macos"] dialog { inset-block: 38px 12px; max-height: calc(100vh - 62px) }
+#version, #summary, #review-note { color: var(--secondary); font-size: 12px }
+#version { margin-right: 10px }
+.review-meta { display: grid; gap: 4px; padding: 12px 14px; border-bottom: 1px solid var(--border) }
+#source { user-select: text; -webkit-user-select: text; overflow-wrap: anywhere; overflow: auto; max-height: 60px }
+#review-events { overflow: auto; min-height: 52px; background: var(--background) }
+#review-events li { grid-template-columns: 36px 115px 1fr auto; gap: 4px; padding: 8px 14px }
+#review-events li div { grid-column: 3; grid-row: 1 }
+#review-events li small { grid-column: 3 / -1 }
+#review-events li time { grid-column: 4 }
+#review-note { margin: 12px 14px }
+#destination-row { padding: 12px 14px 0; font-size: 12px }
+#destination-row > div { margin-top: 5px; display: flex; gap: 8px }
+#destination { font-size: 13px; background: var(--background); padding: 6px 9px; border: 1px solid var(--border) }
+#destination:focus { border-color: var(--foreground) }
+#review-error { display: block; margin-top: 5px }
+.dialog-actions { justify-content: flex-end }
+#accept { background: var(--foreground); color: var(--background); font-weight: 600 }
+#accept:hover { background: var(--border); color: var(--foreground) }
+#accept:focus-visible { outline: 2px solid var(--accent) }
+@media (max-height: 510px) {
+  .review-meta, #review-events li, .dialog-actions { padding-block: 6px }
+  #review-note { margin-block: 7px }
+  #destination-row { padding-top: 7px }
+}
+@media (max-width: 800px) {
+  #record { min-width: 66px; padding: 0 5px; font-size: 11px }
+  #go { display: none }
+}

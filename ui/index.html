@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-os="{{os}}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-relay'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>RELAY</title>
+  <style>{{style}}</style>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h14M10 3l7 7-7 7"/></symbol>
+    <symbol id="reload" viewBox="0 0 20 20"><path d="M17 8a7 7 0 1 0-1 6M17 2v6h-6"/></symbol>
+    <symbol id="prompt" viewBox="0 0 20 20"><path d="m3 4 6 6-6 6M11 16h7"/></symbol>
+    <symbol id="screen" viewBox="0 0 20 20"><path d="M2 3h16v11H2zM10 14v3M6 17h8"/></symbol>
+    <symbol id="trace" viewBox="0 0 20 20"><path d="M1 11h4l3-7 4 12 3-8 2 3h2"/></symbol>
+    <symbol id="close" viewBox="0 0 20 20"><path d="m4 4 12 12M4 16 16 4"/></symbol>
+    <symbol id="host" viewBox="0 0 20 20"><path d="M2 7V3h4M14 3h4v4M18 13v4h-4M6 17H2v-4M7 10h6"/></symbol>
+  </svg>
+  <header>
+    <div id="brand" title="RELAY">
+      <svg viewBox="0 0 86 26" role="img" aria-label="RELAY">
+        <path fill-rule="evenodd" d="M1 1h12l3 3v8l-2 2 3 11h-6L8 15H7v10H1zm6 5v5h3V6zM19 1h13v5h-7v4h6v5h-6v5h7v5H19zM35 1h6v19h6v5H35zM52 1h9l4 24h-6l-.5-4h-4l-.5 4h-6zm4.5 5-1.4 10h2.8zM65 1h6l2.5 9L76 1h6l-5.5 15v9h-6v-9z"/>
+        <path class="wear" d="M0 19l5-.6v.9H0zM9 7h9v.6h-9zM20 9h2v1h-2zM25 23l14-1v.6l-14 1zM38 5h6v.7h-6zM49 16l5-.7v.8h-5zM57 9h8v.6h-8zM71 19h3v1h-3zM77 5h4v.6h-4z"/>
+      </svg>
+    </div>
+    <nav aria-label="Navigation">
+      <button id="back" title="Back" aria-label="Back" disabled><svg class="reverse"><use href="#arrow"/></svg></button>
+      <button id="forward" title="Forward" aria-label="Forward" disabled><svg><use href="#arrow"/></svg></button>
+      <button id="refresh" title="Reload" aria-label="Reload" disabled><svg><use href="#reload"/></svg></button>
+    </nav>
+    <form id="url-form">
+      <svg><use href="#host"/></svg>
+      <input id="address" aria-label="Local address" placeholder="localhost:3000" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="4096">
+      <button id="go" title="Open address" aria-label="Open address"><svg><use href="#arrow"/></svg></button>
+    </form>
+    <button id="dimensions" aria-label="Viewport" title="Viewport" aria-expanded="false">
+      <svg><use href="#screen"/></svg><span id="size"></span>
+      <svg class="chevron" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg>
+    </button>
+    <button id="record" disabled><span class="dot"></span><span id="record-label">Record</span></button>
+    <button id="palette" title="Commands" aria-label="Commands" aria-expanded="false"><svg><use href="#prompt"/></svg></button>
+  </header>
+  <main>
+    <section id="workspace" aria-label="Browser">
+      <div id="frame">
+        <div id="empty">
+          <button id="demo">Open sample</button>
+          <button id="open-local"><svg><use href="#host"/></svg>Open local app<kbd data-key="L"></kbd></button>
+          <button id="open-session">Import session<kbd data-key="O"></kbd></button>
+        </div>
+      </div>
+    </section>
+    <aside id="drawer" hidden>
+      <div class="tab">
+        <h2 id="heading">Commands</h2>
+        <button id="dismiss" title="Close" aria-label="Close panel"><svg><use href="#close"/></svg></button>
+      </div>
+      <section id="commands">
+        <div id="matches" role="listbox" aria-label="Commands"></div>
+        <p class="hint">Tab to complete. Enter to run.</p>
+      </section>
+      <section id="viewport" hidden>
+        <div id="presets"></div>
+        <form id="custom">
+          <label>Width<input id="width" type="number" min="160" max="4096" required></label>
+          <span>×</span>
+          <label>Height<input id="height" type="number" min="120" max="4096" required></label>
+          <button>Apply</button>
+        </form>
+        <p class="hint" id="scale"></p>
+      </section>
+      <div id="play-state" role="status" hidden></div>
+      <section id="events" hidden>
+        <p class="hint" id="no-events">Start recording to capture actions.</p>
+        <ol id="timeline" aria-label="Session events"></ol>
+      </section>
+      <div id="session-tools" hidden>
+        <button id="import">Import</button>
+        <button id="save" disabled>Save</button>
+        <button id="replay" disabled>Replay</button>
+      </div>
+      <div id="play-tools" hidden>
+        <button id="step">Next step</button>
+        <button id="pause">Pause</button>
+        <button id="inspect">Inspect</button>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <form id="terminal">
+      <label for="command">:</label>
+      <input id="command" aria-label="Command" placeholder="Command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4200" role="combobox" aria-controls="matches" aria-expanded="false" aria-autocomplete="list">
+      <kbd data-key="K"></kbd>
+    </form>
+    <output id="status" role="status" aria-live="polite">Ready</output>
+    <button id="event-toggle" title="Timeline" aria-expanded="false"><svg><use href="#trace"/></svg>Events<span id="count">0</span></button>
+  </footer>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="tab">
+      <h2 id="preview-title">Session preview</h2>
+      <span id="version"></span>
+    </div>
+    <div class="review-meta">
+      <strong id="source"></strong>
+      <span id="summary"></span>
+    </div>
+    <ol id="review-events" aria-label="Events in file" tabindex="0"></ol>
+    <div id="destination-row" hidden>
+      <label for="destination">Replay destination</label>
+      <div>
+        <input id="destination" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="90">
+        <button id="use-current">Use current</button>
+      </div>
+      <output id="review-error" role="alert" hidden></output>
+    </div>
+    <p id="review-note"></p>
+    <div class="dialog-actions">
+      <button id="cancel" autofocus>Cancel</button>
+      <button id="accept">Save file</button>
+    </div>
+  </dialog>
+  <script nonce="relay">{{script}}</script>
+</body>
+</html>

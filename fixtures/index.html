@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Depot Supply | Delivery</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;background:#F5F4EF;color:#202731;font:16px/1.5 system-ui,sans-serif}
+    header,footer,.route,.summary,.service {display:flex;align-items:center;justify-content:space-between;gap:12px}
+    header,footer {padding:18px 6vw;border-bottom:1px solid #cecec7}
+    header b {display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.6px}
+    header svg {width:26px;fill:#3154BC}
+    small,header span,footer {font:13px/1.4 ui-monospace,monospace;color:#505963}
+    main {max-width:580px;padding:54px 24px 30px;margin:auto}
+    h1 {font-size:34px;letter-spacing:-1.3px;margin:0 0 20px}
+    .route {border:1px solid #cecec7;padding:18px;background:#fff}
+    .route strong {font-size:22px}
+    .route div:last-child {text-align:right}
+    .route svg {flex:1;max-width:140px;stroke:#3154BC;fill:none}
+    small {display:block}
+    .summary {margin:10px 0 32px;font-size:14px;color:#505963}
+    h2 {font-size:16px;margin:0 0 12px}
+    button {font:inherit;color:inherit;cursor:pointer;border:1px solid #cecec7;background:white;text-align:left;padding:14px 16px}
+    button:focus-visible {outline:3px solid #111;outline-offset:2px}
+    .service {width:100%;margin:0 0 10px}
+    .service[aria-pressed="true"] {outline:2px solid #3154BC;outline-offset:-2px;background:#f1f4ff;color:#2044ac}
+    .service[aria-pressed="true"]::before {background:#3154BC;box-shadow:inset 0 0 0 3px #f1f4ff}
+    .service::before {content:"";width:16px;height:16px;border:1px solid currentColor;border-radius:50%}
+    .service b {flex:1}
+    #calculate {width:100%;margin-top:10px;text-align:center;background:#2549B7;border-color:#2549B7;color:white;font-weight:600}
+    #calculate:hover {background:#153493}
+    #calculate:disabled {opacity:.65}
+    #result {display:block;padding:12px 0;font-weight:600;min-height:50px}
+    .error {color:#ab2b12}
+    footer {border-top:1px solid #cecec7;border-bottom:0;font-size:12px}
+    @media (max-width:520px) {
+      header,footer {padding:16px 20px}
+      header span {font-size:12px}
+      main {padding:26px 20px 12px}
+      h1 {font-size:28px}
+      .summary {margin-bottom:22px}
+      .route {padding:14px}
+      .route svg {max-width:68px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6 12 0l11 6-11 6zM1 8l10 5.5V24L1 18zM13 13.5 23 8v10l-10 6z"/></svg>Depot Supply</b>
+    <span>Order 108</span>
+  </header>
+  <main>
+    <h1>Delivery options</h1>
+    <div class="route">
+      <div><small>From</small><strong>Berlin</strong></div>
+      <svg viewBox="0 0 100 20" aria-hidden="true"><path d="M1 10H98m-8-8 8 8-8 8" stroke-width="2"/></svg>
+      <div><small>To</small><strong>Zürich</strong></div>
+    </div>
+    <div class="summary"><span>Studio headphones</span><span>1.2 kg</span></div>
+    <h2>Shipping service</h2>
+    <button class="service" id="standard" aria-pressed="true"><b>Standard</b><small>3 to 5 days</small></button>
+    <button class="service" id="express" aria-pressed="false"><b>Express</b><small>Tomorrow</small></button>
+    <button id="calculate">Calculate shipping</button>
+    <output id="result" aria-live="polite"></output>
+  </main>
+  <footer><span>Local sample</span><output id="size"></output></footer>
+  <script>
+    const buttons = document.querySelectorAll('.service');
+    const result = document.getElementById('result');
+    const calculate = document.getElementById('calculate');
+    let service = 'standard';
+    for (const button of buttons) {
+      button.onclick = () => {
+        service = button.id;
+        for (const other of buttons) other.setAttribute('aria-pressed', other === button);
+        result.textContent = '';
+      };
+    }
+    calculate.onclick = async () => {
+      const requested = service;
+      calculate.disabled = true;
+      result.className = '';
+      result.textContent = 'Checking rates';
+      try {
+        const response = await fetch('/api/rates/' + requested + '?ref=fixture-only');
+        if (service !== requested) return;
+        result.className = response.ok ? '' : 'error';
+        result.textContent = response.ok ? 'Shipping costs €8' : 'Rate unavailable (HTTP ' + response.status + ')';
+      } catch {
+        result.className = 'error';
+        result.textContent = 'Cannot reach the server';
+      } finally { calculate.disabled = false; }
+    };
+    const size = () => { document.getElementById('size').textContent = innerWidth + ' × ' + innerHeight; };
+    addEventListener('resize', size);
+    size();
+  </script>
+</body>
+</html>
