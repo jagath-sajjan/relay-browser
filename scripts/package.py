@@ -130,9 +130,12 @@ def main():
             shutil.copy(binary, folder)
             resources = folder
         licenses(packages, target, resources)
-        for entry in ("README.md", "CONTRIBUTING.md", "fixtures/express.relay", "docs/session.md"):
+        for entry in (
+            "README.md", "CONTRIBUTING.md", "fixtures/express.relay", "docs/session.md",
+            "docs/images/replay.png", "docs/images/session-preview.png",
+        ):
             target_path = folder / entry
-            target_path.parent.mkdir(exist_ok=True)
+            target_path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / entry, target_path)
         if platform == "linux":
             dest = Path(staging) / (name + ".tar.gz")
